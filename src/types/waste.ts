@@ -8,3 +8,24 @@ export interface Waste {
   location: string;
   company_id: number;
 }
+
+export interface AiGenerateWasteResponse {
+  ai: Waste;
+}
+
+export interface WastesResponse {
+  wastes: Waste[];
+  total: number;
+}
+
+export interface CreateWasteResponse {
+  waste: Waste;
+}
+
+export interface GetWasteByIdResponse {
+  waste: Waste;
+}
+
+export interface UpdateWasteResponse {
+  waste: Waste;
+}

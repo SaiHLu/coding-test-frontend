@@ -44,7 +44,7 @@ export function CreateFormDialog({ onOpenChange, open }: CompanyFormProps) {
   const { mutate: createCompany, isPending: createCompanyPending } =
     useCreateCompany();
   const { mutateAsync: aiGenerateRecord, isPending: aiGenerateRecordPending } =
-    useAiGenerateRecord();
+    useAiGenerateRecord("company");
 
   function onSubmit(data: z.infer<typeof formSchema>) {
     createCompany({
@@ -62,9 +62,10 @@ export function CreateFormDialog({ onOpenChange, open }: CompanyFormProps) {
       const response = await aiGenerateRecord();
 
       if (response?.data?.ai) {
-        form.setValue("name", response.data.ai.name || "");
-        form.setValue("industry", response.data.ai.industry || "");
-        form.setValue("country", response.data.ai.country || "");
+        const companyData = response.data.ai;
+        form.setValue("name", companyData.name || "");
+        form.setValue("industry", companyData.industry || "");
+        form.setValue("country", companyData.country || "");
       }
     } catch (error) {
       console.error("Failed to generate AI data:", error);
